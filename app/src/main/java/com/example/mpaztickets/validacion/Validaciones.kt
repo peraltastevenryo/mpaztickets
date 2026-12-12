@@ -1,6 +1,6 @@
 package com.example.mpaztickets.validacion
 
-import android.util.Patterns
+private val REGEX_CORREO = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
 
 fun validarObligatorio(valor: String, nombreCampo: String): String? {
     return if (valor.isBlank()) "$nombreCampo es obligatorio" else null
@@ -9,7 +9,7 @@ fun validarObligatorio(valor: String, nombreCampo: String): String? {
 fun validarCorreo(correo: String): String? {
     return when {
         correo.isBlank() -> "El correo es obligatorio"
-        !Patterns.EMAIL_ADDRESS.matcher(correo.trim()).matches() -> "Formato de correo no válido"
+        !REGEX_CORREO.matches(correo.trim()) -> "Formato de correo no válido"
         else -> null
     }
 }

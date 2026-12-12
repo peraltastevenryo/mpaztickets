@@ -108,7 +108,9 @@ fun TicketsScreen(
                     )
                 }
             }
+            Spacer(modifier = Modifier.height(12.dp))
 
+            ClimaCard()
             Spacer(modifier = Modifier.height(12.dp))
 
             if (esAdmin || esResponsable) {

@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import com.example.mpaztickets.data.TicketDatabase
 import com.example.mpaztickets.data.TicketRepository
 import com.example.mpaztickets.data.UsuarioRepository
 import com.example.mpaztickets.ui.DetalleTicketScreen
@@ -17,19 +16,11 @@ import com.example.mpaztickets.ui.theme.MpazticketsTheme
 class DetalleTicketActivity : ComponentActivity() {
 
     private val ticketViewModel: TicketViewModel by viewModels {
-        TicketViewModelFactory(
-            TicketRepository(
-                TicketDatabase.getDatabase(applicationContext).ticketDao()
-            )
-        )
+        TicketViewModelFactory(TicketRepository())
     }
 
     private val usuarioViewModel: UsuarioViewModel by viewModels {
-        UsuarioViewModelFactory(
-            UsuarioRepository(
-                TicketDatabase.getDatabase(applicationContext).usuarioDao()
-            )
-        )
+        UsuarioViewModelFactory(UsuarioRepository())
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

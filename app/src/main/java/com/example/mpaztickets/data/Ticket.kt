@@ -1,14 +1,7 @@
 package com.example.mpaztickets.data
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
-
-@Entity(tableName = "tickets")
-data class Ticket (
-
-    @PrimaryKey(autoGenerate = true)
+data class Ticket(
     val id: Int = 0,
-
     val titulo: String,
     val descripcion: String,
     val categoria: String,

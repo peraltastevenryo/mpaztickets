@@ -16,8 +16,8 @@ Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes 
 
 | Nombre | Rol en el desarrollo |
 |---|---|
-| Steven Peralta | Integración con Retrofit, ViewModels, login/registro, cámara y galería, firma del APK |
-| Javier Calquin | Microservicios Spring Boot, validaciones de formularios, componentes reutilizables, animaciones, tema Material 3 |
+| Steven peralta | Base de datos , ViewModels, login/registro, cámara y galería |
+| Javier Calquin | Validaciones de formularios, componentes reutilizables, animaciones, tema Material 3 |
 
 ## Funcionalidades implementadas
 
@@ -48,6 +48,8 @@ Aplicación móvil Android para registrar y hacer seguimiento a las solicitudes 
 - **Cámara**: captura de foto del problema, con solicitud de permiso en tiempo de ejecución.
 - **Galería**: selección de una imagen existente.
 
+**Persistencia local**
+
 **Animaciones**
 - Mensajes de error que aparecen/desaparecen (`AnimatedVisibility`).
 - Cambio de color animado del estado (`animateColorAsState`).
@@ -67,10 +69,8 @@ Screen → ViewModel → Repository → Retrofit ──► usuarios-service (:80
 
 ```
 app/src/main/java/com/example/mpaztickets/
-├── data/                 Modelos y acceso a datos
-│   ├── Ticket.kt, Usuario.kt          Modelos de datos
-│   ├── TicketRepository.kt, UsuarioRepository.kt, ClimaRepository.kt
-│   ├── remote/                        Retrofit: ApiService.kt, ClimaApi.kt, RetrofitInstance.kt
+├── data/                 Model + acceso a datos
+│  
 │   └── Catalogos.kt                   Listas de categorías, ubicaciones y prioridades
 ├── validacion/
 │   └── Validaciones.kt                Reglas de validación (sin dependencia de la UI)
@@ -82,13 +82,12 @@ app/src/main/java/com/example/mpaztickets/
 └── *Activity.kt                       Una Activity por pantalla, navegación con Intent
 ```
 
-Flujo: **Screen → ViewModel → Repository → Retrofit → Microservicio → MySQL**.
 
 ## Tecnologías
 
 **App móvil**
 - Kotlin + Jetpack Compose + Material 3
-- Retrofit 2 + Gson
+
 - ViewModel, StateFlow, Coroutines
 - Coil (carga de imágenes)
 - Activity Result API (cámara, galería y permisos)
