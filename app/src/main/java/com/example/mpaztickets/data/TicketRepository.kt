@@ -33,26 +33,30 @@ class TicketRepository(
         }
     }
 
-    suspend fun insertarTicket(ticket: Ticket) {
-        try {
+    suspend fun insertarTicket(ticket: Ticket): Boolean {
+        return try {
             api.crear(ticket)
+            refrescar()
+            true
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             e.printStackTrace()
+            false
         }
-        refrescar()
     }
 
-    suspend fun actualizarTicket(ticket: Ticket) {
-        try {
+    suspend fun actualizarTicket(ticket: Ticket): Boolean {
+        return try {
             api.actualizar(ticket.id, ticket)
+            refrescar()
+            true
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             e.printStackTrace()
+            false
         }
-        refrescar()
     }
 
     suspend fun obtenerTicketPorId(id: Int): Ticket? {

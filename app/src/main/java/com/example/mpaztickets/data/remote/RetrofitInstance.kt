@@ -4,8 +4,10 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitInstance {
-    private const val URL_USUARIOS = "http://10.0.2.2:8081/"
-    private const val URL_TICKETS = "http://10.0.2.2:8082/"
+    // Emulador: "10.0.2.2" | Teléfono real: la IP de tu PC (ej. "192.168.1.50")
+    private const val HOST = "10.0.2.2"
+    private const val URL_USUARIOS = "http://$HOST:8081/"
+    private const val URL_TICKETS = "http://$HOST:8082/"
 
     private fun retrofit(baseUrl: String) = Retrofit.Builder()
         .baseUrl(baseUrl)

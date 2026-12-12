@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.example.mpaztickets.util.uriABase64
 import coil.compose.rememberAsyncImagePainter
 import com.example.mpaztickets.data.Ticket
 import com.example.mpaztickets.data.listaCategorias
@@ -203,11 +204,16 @@ fun CrearTicketScreen(
                         ubicacion = ubicacion.trim(),
                         prioridad = prioridad,
                         solicitante = nombreUsuario,
-                        fotoProblema = imagenUri?.toString()
+                        fotoProblema = imagenUri?.let { uriABase64(context, it) }
                     )
-                    viewModel.insertarTicket(nuevoTicket)
-                    Toast.makeText(context, "Ticket guardado", Toast.LENGTH_SHORT).show()
-                    onTicketGuardado()
+                    viewModel.insertarTicket(nuevoTicket) { guardado ->
+                        if (guardado) {
+                            Toast.makeText(context, "Ticket guardado", Toast.LENGTH_SHORT).show()
+                            onTicketGuardado()
+                        } else {
+                            Toast.makeText(context, "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show()
+                        }
+                    }
                 } else {
                     Toast.makeText(context, "Revisa los campos marcados en rojo", Toast.LENGTH_SHORT).show()
                 }

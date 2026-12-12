@@ -16,7 +16,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.rememberAsyncImagePainter
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import com.example.mpaztickets.data.Ticket
+import com.example.mpaztickets.util.fotoAModel
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
@@ -31,6 +34,9 @@ fun DetalleTicketScreen(
     onVolverAtras: () -> Unit
 ) {
     var ticket by remember { mutableStateOf<Ticket?>(null) }
+
+    val context = LocalContext.current
+
     var estadoSeleccionado by remember { mutableStateOf("") }
     var expandedEstado by remember { mutableStateOf(false) }
 
@@ -233,7 +239,6 @@ fun DetalleTicketScreen(
                                             DropdownMenuItem(
                                                 text = { Text(usuarioResp.nombre) },
                                                 onClick = {
-                                                    responsableSeleccionado = usuarioResp.nombre
                                                     expandedResponsable = false
                                                     viewModel.asignarResponsableATicket(
                                                         currentTicket, usuarioResp.nombre
