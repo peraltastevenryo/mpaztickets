@@ -19,10 +19,7 @@ import coil.compose.rememberAsyncImagePainter
 import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
 import com.example.mpaztickets.data.Ticket
-import com.example.mpaztickets.util.fotoAModel
 import com.example.mpaztickets.ui.componentes.EtiquetaEstado
-import android.widget.Toast
-import androidx.compose.ui.platform.LocalContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,7 +41,6 @@ fun DetalleTicketScreen(
     var expandedResponsable by remember { mutableStateOf(false) }
     var mostrarImagenAmpliada by remember { mutableStateOf(false) }
     var mostrarDialogoEliminar by remember { mutableStateOf(false) }
-    val context = LocalContext.current
 
     val listaResponsables by usuarioViewModel.listaResponsables.collectAsState(initial = emptyList())
 

@@ -18,7 +18,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "HOST", "\"10.0.2.2\"")
+        buildConfigField("String", "HOST", "\"192.168.1.92\"")
     }
 
     signingConfigs {

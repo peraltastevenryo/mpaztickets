@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.mpaztickets.data.ResultadoLogin
 import com.example.mpaztickets.ui.componentes.CampoTexto
 import com.example.mpaztickets.validacion.validarCorreo
 import com.example.mpaztickets.validacion.validarObligatorio
@@ -80,15 +81,17 @@ fun LoginScreen(
                 intentoIngresar = true
                 if (validarCorreo(correo) == null && validarObligatorio(contrasena, "La contraseña") == null) {
                     coroutineScope.launch {
-                        val exito = viewModel.iniciarSesion(correo.trim(), contrasena)
-                        if (exito) {
-                            val usuario = viewModel.usuarioActual.value
-                            if (usuario != null) {
-                                onLoginExitoso(usuario.rol, usuario.nombre)
+                        when (val resultado = viewModel.iniciarSesion(correo.trim(), contrasena)) {
+                            is ResultadoLogin.Exito ->
+                                onLoginExitoso(resultado.usuario.rol, resultado.usuario.nombre)
+                            ResultadoLogin.CredencialesInvalidas -> {
+                                errorCredenciales = "Correo o contraseña incorrectos"
+                                Toast.makeText(context, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                             }
-                        } else {
-                            errorCredenciales = "Correo o contraseña incorrectos"
-                            Toast.makeText(context, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                            ResultadoLogin.ErrorRed ->
+                                Toast.makeText(context, "No se pudo conectar al servidor", Toast.LENGTH_LONG).show()
+                            ResultadoLogin.ErrorServidor ->
+                                Toast.makeText(context, "Error del servidor, intenta más tarde", Toast.LENGTH_LONG).show()
                         }
                     }
                 }

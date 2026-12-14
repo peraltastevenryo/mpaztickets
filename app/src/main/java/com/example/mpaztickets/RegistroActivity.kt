@@ -22,12 +22,8 @@ class RegistroActivity : ComponentActivity() {
             MpazticketsTheme {
                 RegistroScreen(
                     viewModel = usuarioViewModel,
-                    onRegistroExitoso = {
-                        finish()
-                    },
-                    onVolverALogin = {
-                        finish()
-                    }
+                    onRegistroExitoso = { finish() },
+                    onVolverALogin = { finish() }
                 )
             }
         }

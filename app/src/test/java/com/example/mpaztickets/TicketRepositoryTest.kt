@@ -5,6 +5,7 @@ import com.example.mpaztickets.data.TicketRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -120,5 +121,34 @@ class TicketRepositoryTest {
         val resultado = repository.obtenerTicketsPorResponsableYPrioridad("Pedro Rojas").first()
 
         assertEquals("Alta", resultado[0].prioridad)
+    }
+
+    @Test
+    fun eliminarTicketInexistenteDevuelveFalse() = runBlocking {
+        val repository = TicketRepository(FakeTicketApi())
+
+        assertFalse(repository.eliminarTicket(99))
+    }
+
+    @Test
+    fun obtenerTicketsPorSolicitanteSinCoincidenciasDevuelveListaVacia() = runBlocking {
+        val fake = FakeTicketApi()
+        fake.tickets.add(crearTicket(1, solicitante = "Ana Soto"))
+        val repository = TicketRepository(fake)
+        repository.refrescar()
+
+        val resultado = repository.obtenerTicketsPorSolicitante("Nadie").first()
+
+        assertTrue(resultado.isEmpty())
+    }
+
+    @Test
+    fun insertarTicketSinConexionNoGuardaNada() = runBlocking {
+        val fake = FakeTicketApi().apply { fallar = true }
+        val repository = TicketRepository(fake)
+
+        repository.insertarTicket(crearTicket(0))
+
+        assertTrue(fake.tickets.isEmpty())
     }
 }

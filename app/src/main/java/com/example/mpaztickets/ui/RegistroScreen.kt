@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.mpaztickets.data.ResultadoRegistro
 import com.example.mpaztickets.ui.componentes.CampoSelector
 import com.example.mpaztickets.ui.componentes.CampoTexto
 import com.example.mpaztickets.validacion.validarContrasena
@@ -107,12 +108,20 @@ fun RegistroScreen(
                     intentoRegistrar = true
                     if (formularioValido) {
                         coroutineScope.launch {
-                            val exito = viewModel.registrarUsuario(nombre.trim(), correo.trim(), contrasena, rol)
-                            if (exito) {
-                                Toast.makeText(context, "Cuenta creada", Toast.LENGTH_SHORT).show()
-                                onRegistroExitoso()
-                            } else {
-                                Toast.makeText(context, "El correo ya esta registrado", Toast.LENGTH_SHORT).show()
+                            val resultado = viewModel.registrarUsuario(
+                                nombre.trim(), correo.trim(), contrasena, rol
+                            )
+                            when (resultado) {
+                                ResultadoRegistro.Exito -> {
+                                    Toast.makeText(context, "Cuenta creada", Toast.LENGTH_SHORT).show()
+                                    onRegistroExitoso()
+                                }
+                                ResultadoRegistro.CorreoDuplicado ->
+                                    Toast.makeText(context, "Este correo ya está registrado", Toast.LENGTH_SHORT).show()
+                                ResultadoRegistro.ErrorRed ->
+                                    Toast.makeText(context, "No se pudo conectar al servidor", Toast.LENGTH_LONG).show()
+                                ResultadoRegistro.ErrorServidor ->
+                                    Toast.makeText(context, "Error del servidor, intenta más tarde", Toast.LENGTH_LONG).show()
                             }
                         }
                     }

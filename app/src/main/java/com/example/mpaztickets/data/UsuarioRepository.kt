@@ -6,31 +6,43 @@ import com.example.mpaztickets.data.remote.UsuarioApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import retrofit2.HttpException
+import java.io.IOException
 
 class UsuarioRepository(
     private val api: UsuarioApi = RetrofitInstance.usuarios
 ) {
 
-    suspend fun registrarUsuario(usuario: Usuario): Boolean {
+    suspend fun registrarUsuario(usuario: Usuario): ResultadoRegistro {
         return try {
             api.registrar(usuario)
-            true
+            ResultadoRegistro.Exito
         } catch (e: CancellationException) {
             throw e
+        } catch (e: HttpException) {
+            if (e.code() == 409) ResultadoRegistro.CorreoDuplicado
+            else ResultadoRegistro.ErrorServidor
+        } catch (e: IOException) {
+            ResultadoRegistro.ErrorRed
         } catch (e: Exception) {
             e.printStackTrace()
-            false
+            ResultadoRegistro.ErrorServidor
         }
     }
 
-    suspend fun iniciarSesion(correo: String, contrasena: String): Usuario? {
+    suspend fun iniciarSesion(correo: String, contrasena: String): ResultadoLogin {
         return try {
-            api.login(LoginRequest(correo, contrasena))
+            ResultadoLogin.Exito(api.login(LoginRequest(correo, contrasena)))
         } catch (e: CancellationException) {
             throw e
+        } catch (e: HttpException) {
+            if (e.code() == 401) ResultadoLogin.CredencialesInvalidas
+            else ResultadoLogin.ErrorServidor
+        } catch (e: IOException) {
+            ResultadoLogin.ErrorRed
         } catch (e: Exception) {
             e.printStackTrace()
-            null
+            ResultadoLogin.ErrorServidor
         }
     }
 

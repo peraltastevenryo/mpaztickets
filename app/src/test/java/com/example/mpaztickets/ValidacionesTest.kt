@@ -44,7 +44,52 @@ class ValidacionesTest {
     }
 
     @Test
+    fun validarContrasenaAceptaContrasenaValida() {
+        assertNull(validarContrasena("clave123"))
+    }
+
+    @Test
+    fun validarContrasenaDaErrorSiEstaVacia() {
+        assertNotNull(validarContrasena(""))
+    }
+
+    @Test
     fun validarSeleccionDaErrorSiNoHayOpcion() {
         assertNotNull(validarSeleccion("", "una categoría"))
+    }
+
+    @Test
+    fun validarCorreoDaErrorSinArroba() {
+        assertNotNull(validarCorreo("anampaz.cl"))
+    }
+
+    @Test
+    fun validarCorreoDaErrorSiEstaVacio() {
+        assertNotNull(validarCorreo(""))
+    }
+
+    @Test
+    fun validarObligatorioAceptaTextoNormal() {
+        assertNull(validarObligatorio("Hola", "El título"))
+    }
+
+    @Test
+    fun validarNombreAceptaNombreConEspacio() {
+        assertNull(validarNombre("Ana Soto"))
+    }
+
+    @Test
+    fun validarTituloDaErrorSiEstaVacio() {
+        assertNotNull(validarTitulo(""))
+    }
+
+    @Test
+    fun validarDescripcionAceptaDescripcionLarga() {
+        assertNull(validarDescripcion("El proyector de la sala no enciende"))
+    }
+
+    @Test
+    fun validarSeleccionAceptaOpcionElegida() {
+        assertNull(validarSeleccion("Tecnología", "una categoría"))
     }
 }

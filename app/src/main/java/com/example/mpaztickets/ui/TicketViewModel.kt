@@ -34,7 +34,7 @@ class TicketViewModel(private val repository: TicketRepository) : ViewModel() {
         }
     }
 
-    fun actualizarTicket(ticket: Ticket) {
+    fun actualizarTicket(ticket: Ticket, onResultado: (Boolean) -> Unit = {}) {
         viewModelScope.launch {
             onResultado(repository.actualizarTicket(ticket))
         }
@@ -78,6 +78,7 @@ class TicketViewModel(private val repository: TicketRepository) : ViewModel() {
 class TicketViewModelFactory(private val repository: TicketRepository) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(TicketViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
             return TicketViewModel(repository) as T
         }
         throw IllegalArgumentException("El ViewModel no fue encontrado")
